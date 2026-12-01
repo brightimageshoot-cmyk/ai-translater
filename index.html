@@ -914,15 +914,20 @@ const REC = {
     }
     return P;
   },
+  /** 把回饋區捲到畫面中間，避免使用者按了沒看到訊息 */
+  reveal() { const m = $('#recMsg'); if (m) m.scrollIntoView({ block: 'center', behavior: 'smooth' }); },
   async pick() {
+    if (!window.showDirectoryPicker) { ConsoleApp.msg('#recMsg', 'warn', tr('這個瀏覽器不能自動存檔，請用桌機 Chrome。')); this.reveal(); return; }
     try {
       const h = await window.showDirectoryPicker({ mode: 'readwrite' });
       this.dirHandle = h; this.warnedNoDir = false; this.paint();
       ConsoleApp.msg('#recMsg', 'ok', tr('存檔位置已設定。'));
+      this.reveal();
       if (this.sents.length) await this.write(false);
     } catch (e) {
       if (e && e.name === 'AbortError') return;
       ConsoleApp.msg('#recMsg', 'warn', tr('設定存檔位置失敗：') + (e && e.message ? e.message : e));
+      this.reveal();
     }
   },
   async write(force) {
@@ -1004,7 +1009,6 @@ const REC = {
     const a = $('#recAuto'); if (a) { a.checked = this.autoOn(); a.onchange = () => { LS.set('recAuto', a.checked ? '1' : '0'); this.warnedNoDir = false; if (a.checked && !this.dirHandle && this.sents.length) ConsoleApp.msg('#recMsg', 'warn', tr('請先設定存檔位置，自動存檔才會寫入。')); if (a.checked && this.dirty && this.dirHandle) this.write(false); this.paint(); }; }
     const ra = $('#recAudio'); if (ra) { ra.checked = RECA.autoOn(); ra.onchange = () => { LS.set('recAudio', ra.checked ? '1' : '0'); if (!ra.checked) RECA.stop(); }; }
     const s = $('#recSumAuto'); if (s) { s.checked = this.sumAuto(); s.onchange = () => LS.set('recSumAuto', s.checked ? '1' : '0'); }
-    if (!window.showDirectoryPicker) { const b = $('#recPick'); if (b) b.disabled = true; ConsoleApp.msg('#recMsg', 'warn', tr('這個瀏覽器不能自動存檔，請用桌機 Chrome。')); }
     if (!this.timer) this.timer = setInterval(() => { if (this.autoOn() && this.dirty && this.dirHandle) this.write(false); }, 30000);
     this.paint();
   },
