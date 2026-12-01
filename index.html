@@ -381,6 +381,10 @@ body.console .ui .colorin[hidden]{display:none}
 /* 開始投影欄位改為滿頁寬度（使用者要求，覆寫設計稿的 50% 寬度） */
 body.console .ui #c-proj{max-width:none}
 
+/* 鎖定狀態的卡片沿用設計版面的間距，不套用整頁鎖定的置中樣式（12vh 上邊距、640px 寬限制） */
+body.console .ui .card.locked#c-proj, body.console .ui .card.locked#c-mic{margin:0;max-width:none;background:#fff}
+body.console .ui .op-side{display:flex;flex-direction:column;gap:16px}
+
 </style>
 <!-- 外部程式庫：固定版本＋檔案指紋（integrity），兩個都從 unpkg（npm 原檔） -->
 <script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js" integrity="sha384-x0YgkOr/3UOZP2CRDxGW9e0Q+2Qjyr3uJrm4xU32Y7ZCNAo7Cc7bjhrZMi/dwczu" crossorigin="anonymous"></script>
@@ -2026,14 +2030,6 @@ const ConsoleApp = {
         </div>
       </div>
       <div class="advblock">
-        <span class="lbl">測試播放與字幕預覽</span>
-        <div class="row">
-          <button class="btn ghost" id="btnPlay" data-testid="btn-testplay" data-state="off">測試播放（不花翻譯費）</button>
-          <span class="hint">用預先準備的講道文字代替收音和翻譯，照真實節奏送半句和整句給手機。</span>
-        </div>
-        <div class="preview" id="preview" data-testid="preview"></div>
-      </div>
-      <div class="advblock">
         <span class="lbl">診斷（翻譯異常、逾時、錯誤；只在這台電腦，關掉就沒了）</span>
         <div class="hint" id="diagSum" data-testid="diag-summary"></div>
         <div class="diag" id="diagLog" data-testid="diag-log"></div>
@@ -2112,6 +2108,14 @@ const ConsoleApp = {
   </div>
 
   <div class="op-side">
+    <div class="card" id="playCard">
+      <h3><span class="lbl">測試播放與字幕預覽</span></h3>
+      <div class="row">
+        <button class="btn ghost" id="btnPlay" data-testid="btn-testplay" data-state="off">測試播放（不花翻譯費）</button>
+        <span class="hint">用預先準備的講道文字代替收音和翻譯，照真實節奏送半句和整句給手機。</span>
+      </div>
+      <div class="preview" id="preview" data-testid="preview"></div>
+    </div>
     <div class="card" id="c-proj">
       <h3><span data-i="projT"></span></h3>
       <p class="hint" data-i="projH"></p>
